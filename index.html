@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Auto Collision</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for Premium Dark Theme */
+        :root {
+            --bg-base: #0a0a0a;
+            --bg-surface: #171717;
+            --bg-surface-hover: #262626;
+            --text-primary: #ffffff;
+            --text-secondary: #a3a3a3;
+            --accent-primary: #2563eb; /* Electric Blue */
+            --accent-glow: rgba(37, 99, 235, 0.4);
+            --border-color: #333333;
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Layout Utility */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--accent-primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* Header / Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 1.5rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at center, #1a1a2e 0%, var(--bg-base) 100%);
+            padding-top: 80px; /* Offset for sticky header */
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title span {
+            color: var(--accent-primary);
+        }
+
+        .hero-text {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: var(--accent-primary);
+            color: #fff;
+            border-radius: 4px;
+            transition: var(--transition);
+            border: 1px solid var(--accent-primary);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .btn:hover {
+            background: transparent;
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        /* Reputation Badge */
+        .reputation {
+            margin-top: 3rem;
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg-surface);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stars {
+            color: #eab308; /* Gold */
+            font-weight: 800;
+            margin-right: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-highlight {
+            border-left: 4px solid var(--accent-primary);
+            padding-left: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .about-highlight p {
+            font-size: 1.25rem;
+            font-weight: 300;
+            color: var(--text-primary);
+            margin: 0;
+            font-style: italic;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--bg-surface);
+            padding: 2.5rem 2rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .service-card .line {
+            height: 2px;
+            width: 40px;
+            background: var(--accent-primary);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .line {
+            width: 100%;
+        }
+
+        /* Contact & Location Section */
+        .contact {
+            background-color: var(--bg-surface);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info-block {
+            margin-bottom: 2rem;
+        }
+
+        .contact-info-block h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .contact-info-block p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .hours-table th, .hours-table td {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .hours-table th {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .hours-table td {
+            color: var(--text-secondary);
+            text-align: right;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-base);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 900px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* In a real app, you'd add a hamburger menu here */
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .hero-text {
+                font-size: 1rem;
+            }
+            .section-padding {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo">MASTER<span>AUTO</span></div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#location">Location & Hours</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Precision Repair.<br><span>Master Touch.</span></h1>
+                <p class="hero-text">Industry-leading auto body restoration and collision repair in Las Vegas. We rebuild structural integrity and customize your exterior to perfection.</p>
+                <a href="#location" class="btn">Visit Our Shop</a>
+                
+                <div class="reputation">
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <div class="review-text"><strong>5.0 Rating</strong> based on verified reviews</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding about" id="about">
+        <div class="container about-grid">
+            <div>
+                <span class="section-subtitle">About The Business</span>
+                <h2 class="section-title">Restoring Your Vehicle's Integrity</h2>
+            </div>
+            <div class="about-text">
+                <p>We expertly review damage reports, prepare precise cost estimates, and plan out the required work to get you back on the road safely.</p>
+                <p>Our technicians meticulously remove damaged body parts, including bumpers, fenders, hoods, grilles, and trim. We specialize in realigning car frames and chassis to fully repair severe structural damage.</p>
+                
+                <div class="about-highlight">
+                    <p>"We complete every project by adding that master touch with our signature body paint job."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="services">
+        <div class="container">
+            <span class="section-subtitle">What We Do</span>
+            <h2 class="section-title">Verified Services</h2>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="line"></div>
+                    <h3>Auto Body Restoration</h3>
+                </div>
+                <div class="service-card">
+                    <div class="line"></div>
+                    <h3>Collision Repair</h3>
+                </div>
+                <div class="service-card">
+                    <div class="line"></div>
+                    <h3>Auto Frame Testing</h3>
+                </div>
+                <div class="service-card">
+                    <div class="line"></div>
+                    <h3>Auto Frame Straightening</h3>
+                </div>
+                <div class="service-card">
+                    <div class="line"></div>
+                    <h3>Bumper Repair</h3>
+                </div>
+                <div class="service-card">
+                    <div class="line"></div>
+                    <h3>Paint and Scratches</h3>
+                </div>
+                <div class="service-card">
+                    <div class="line"></div>
+                    <h3>Auto Customization</h3>
+                </div>
+                <div class="service-card">
+                    <div class="line"></div>
+                    <h3>Exterior Customization</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding contact" id="location">
+        <div class="container contact-grid">
+            
+            <div>
+                <span class="section-subtitle">Visit Us</span>
+                <h2 class="section-title">Location</h2>
+                <div class="contact-info-block">
+                    <h3>Facility Address</h3>
+                    <p>3015 Westwood Dr</p>
+                    <p>Las Vegas, NV 89109</p>
+                </div>
+                <div class="contact-info-block" style="margin-top: 3rem;">
+                    <p style="font-size: 0.9rem; border-left: 2px solid var(--border-color); padding-left: 1rem;">
+                        <em>A digital project gallery is currently in development and will be available soon to showcase our restoration portfolio.</em>
+                    </p>
+                </div>
+            </div>
+
+            <div>
+                <span class="section-subtitle">Schedule</span>
+                <h2 class="section-title">Operating Hours</h2>
+                <table class="hours-table">
+                    <tbody>
+                        <tr>
+                            <th>Monday</th>
+                            <td>8:00 AM - 7:00 PM</td>
+                        </tr>
+                        <tr>
+                            <th>Tuesday</th>
+                            <td>8:00 AM - 7:00 PM</td>
+                        </tr>
+                        <tr>
+                            <th>Wednesday</th>
+                            <td>8:00 AM - 7:00 PM</td>
+                        </tr>
+                        <tr>
+                            <th>Thursday</th>
+                            <td>8:00 AM - 7:00 PM</td>
+                        </tr>
+                        <tr>
+                            <th>Friday</th>
+                            <td>8:00 AM - 7:00 PM</td>
+                        </tr>
+                        <tr>
+                            <th>Saturday</th>
+                            <td>9:00 AM - 4:00 PM</td>
+                        </tr>
+                        <tr>
+                            <th style="color: var(--text-secondary);">Sunday</th>
+                            <td style="color: var(--text-secondary);">Closed</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Master Auto Collision. All rights reserved. Las Vegas, NV.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
